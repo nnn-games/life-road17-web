@@ -1,0 +1,3 @@
+# LifeRoad17 Web은 단일 에이전트로 작업한다.
+[features]
+multi_agent = false
