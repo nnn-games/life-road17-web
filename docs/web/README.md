@@ -27,7 +27,7 @@
 
 배포 경로가 하위 디렉터리인 경우에도 앱과 이미지·모델·텍스처가 로드되도록 빌드 기준 경로를 맞춘다. 현재 빌드는 `base: './'`로 상대 경로를 쓴다. M0에서 `dist/`를 `/life-road17-web/` 하위 경로로 제공해 첫 진입과 새로고침을 확인했다([M0 기록](../verification/2026-12-16-m0-baseline.md)). 배포 대상에서 검토용 `reference/`, 생성 원본, Blender 작업 파일은 제외한다.
 
-제작 단계별 파일과 가공 내역은 [에셋 명세](../assets/_template.md)에 기록한다. 위 표 중 GitHub Pages 실제 배포, 배포 URL과 자동화 방식은 아직 진행하지 않았다. 02 게임용 그림·3D 모델·소리는 1회차에서 만들어 `public/assets/`에 두었다([에셋 목록](../assets/02-asset-list.md), [소리 명세](../assets/02-audio.md)). 1회차에서 `dist/`를 `/life-road17-web/` 하위 경로로 다시 제공해 첫 진입·새로고침·무대 요청 264건이 모두 200인 것을 확인했다([1회차 기록](../verification/2026-12-16-02-round-1.md)). 제작 도구 연결은 [MCP 환경 검증](../verification/mcp-environment.md)에서 확인했다.
+제작 단계별 파일과 가공 내역은 [에셋 명세](../assets/_template.md)에 기록한다. GitHub Pages 시험 배포는 2026-12-17에 했다. 소스 저장소는 비공개이고 무료 요금제에서는 비공개 저장소에 Pages를 켤 수 없어서(HTTP 422), 빌드 결과만 공개 저장소 `nnn-games/life-road17-play`의 `main` 루트에 수동으로 올린다. 소스와 `reference/`는 공개하지 않는다. 주소는 https://nnn-games.github.io/life-road17-play/ (어드벤처 1장은 `adventure.html`)이고 소스 커밋 `b224624`의 빌드다. 배포 직후 파일 143개가 모두 200이었다. 배포 주소에서 실제 입력으로 어드벤처를 열어 시작 버튼 활성까지 5.3 s, 대사를 0.25 s 간격으로 넘겨 첫 할 일이 뜨기까지 14.6 s였고 콘솔 오류 0, 실패 요청 0, 외부 출처 요청 0, 60 fps였다. 근거는 `LifeRoad17-Art/02/_verify/adventure-r1/deployed/`에 있다. 자동 배포(Actions)는 아직 없다. 02 게임용 그림·3D 모델·소리는 1회차에서 만들어 `public/assets/`에 두었다([에셋 목록](../assets/02-asset-list.md), [소리 명세](../assets/02-audio.md)). 1회차에서 `dist/`를 `/life-road17-web/` 하위 경로로 다시 제공해 첫 진입·새로고침·무대 요청 264건이 모두 200인 것을 확인했다([1회차 기록](../verification/2026-12-16-02-round-1.md)). 제작 도구 연결은 [MCP 환경 검증](../verification/mcp-environment.md)에서 확인했다.
 
 [02 MVP 개발 계획](../product/mvp-02.md)에서 도구 후보와 도입 순서를 확인한다. 제작자용 [Blender·Tripo MCP 연결 안내](asset-mcp.md)는 게임 실행 환경과 분리한다.
 

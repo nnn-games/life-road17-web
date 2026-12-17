@@ -32,7 +32,8 @@ npm run story:02      # 02 원고와 검토용 HTML 데이터 대조, 고정 경
 
 - 태블릿·다른 PC에서 같은 네트워크로 시험할 때는 `npm run build` 뒤 `npm run preview -- --host`를 씁니다. `npm run dev -- --host`는 쓰지 않습니다. 개발 서버는 저장소 전체를 제공하므로 네트워크에 열지 않습니다. `vite.config.ts`의 `server.fs.deny`가 `reference/`와 PDF를 막지만 그 밖의 문서·도구 파일은 그대로 열립니다.
 - 모듈 번들을 실행하지 못하는 브라우저에서는 `index.html`의 시작 안내가 그대로 남습니다. 앱이 시작되면 이 안내를 지웁니다.
-- 빌드는 상대 경로(`base: './'`)를 써서 GitHub Pages 하위 경로에서도 같은 파일로 동작합니다. 배포 자동화와 실제 배포 URL은 아직 정하지 않았습니다.
+- 빌드는 상대 경로(`base: './'`)를 써서 GitHub Pages 하위 경로에서도 같은 파일로 동작합니다.
+- 시험 배포: https://nnn-games.github.io/life-road17-play/adventure.html (어드벤처 1장), 같은 주소의 루트는 본편입니다. 이 저장소는 비공개이고 무료 요금제에서는 비공개 저장소에 Pages를 켤 수 없어서, `dist/`만 공개 저장소 `nnn-games/life-road17-play`의 `main` 루트에 올립니다(`.nojekyll` 포함). 배포 자동화는 아직 없습니다. 갱신 절차는 `npm run check` → `dist/` 내용을 그 저장소에 복사·커밋·푸시입니다.
 - `dist/`에는 `index.html`에서 가져오는 코드만 들어갑니다. `reference/`, `tools/`, 제작 원본, MCP 설정은 포함되지 않습니다.
 - `npm run story:02`는 `reference/`의 검토용 HTML을 로컬에서만 읽습니다. 불일치가 있으면 종료 코드 1을 돌려줍니다.
 - Windows에서는 개발·미리보기 서버를 끈 뒤 `npm ci`를 실행합니다. 실행 중인 Vite가 `node_modules`의 네이티브 파일을 잠가 `EPERM`으로 실패합니다.
