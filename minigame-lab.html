@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>LifeRoad17 · 놀이 실험실(개발 전용)</title>
+  </head>
+  <body>
+    <!--
+      개발 서버 전용 실험실(빌드 입력 아님: vite build는 index.html만 묶는다).
+      가짜 무대·기준 위치·소리로 src/minigames의 두 놀이를 따로 띄운다.
+      주소 매개변수: game=work|rest, easy=1, rm=1(움직임 줄이기), stage=0(무대 기준 위치 없음), seed=정수, card=0(시작 카드 없음), top=상단 막대 px, text=l|xl
+    -->
+    <div id="app"></div>
+    <script type="module" src="/src/minigames/lab.ts"></script>
+  </body>
+</html>

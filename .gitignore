@@ -1,0 +1,16 @@
+# 의존성과 빌드 결과
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# 로컬 환경과 비밀 값
+.env
+.env.*
+*.local
+
+# 편집기·OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

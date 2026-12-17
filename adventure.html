@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>양파밭의 한 해 · 모종 심는 가을</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1d1411; color: #fff6e6; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font: 1.05rem/1.7 'Malgun Gothic', sans-serif; }
+      #boot strong { display: block; margin-bottom: .6em; font: 1.5rem/1.4 Batang, 'Noto Serif KR', serif; }
+      #boot button { min-height: 48px; margin-top: 1em; padding: 10px 20px; border: 1px solid #ffd27a88; border-radius: 6px; background: #2a1c15; color: #fff6e6; font: 700 1rem 'Malgun Gothic', sans-serif; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status">
+      <div>
+        <strong>양파밭의 한 해 · 모종 심는 가을</strong>
+        <span id="boot-msg">불러오는 중…</span><br />
+        <button type="button" id="boot-retry" hidden>다시 시도</button>
+      </div>
+    </div>
+    <script>
+      // 진입 모듈을 받지 못하거나 시작 전에 멈추면 빈 화면 대신 안내와 다시 시도를 보인다. 시작하면 main.ts가 #boot를 지운다.
+      (function () {
+        var fail = function () {
+          var msg = document.getElementById('boot-msg');
+          if (!msg) return;
+          msg.textContent = '이야기를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
+          var b = document.getElementById('boot-retry');
+          b.hidden = false;
+          b.onclick = function () { location.reload(); };
+        };
+        addEventListener('error', function (e) { if (!e.target || e.target === window || e.target.tagName === 'SCRIPT') fail(); }, true);
+        addEventListener('unhandledrejection', fail);
+        setTimeout(fail, 30000);
+      })();
+    </script>
+    <canvas id="world" aria-label="박경작의 양파밭. 할 일 목록(Tab)이나 ‘글로 하기’로도 진행할 수 있다."></canvas>
+    <div id="hud"></div>
+    <noscript>이 이야기는 자바스크립트가 켜져 있어야 진행할 수 있습니다.</noscript>
+    <script type="module" src="/src/adventure/main.ts"></script>
+  </body>
+</html>

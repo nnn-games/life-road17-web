@@ -1,0 +1,11 @@
+{
+  "_doc": "Shared colour palette for Blender kit scripts. Source of truth: docs/assets/02-asset-list.md#공용-팔레트 (keep in sync).",
+  "soil": "#6d4d46", "soil-dark": "#493735", "soil-rich": "#3e2a22", "soil-dry": "#a88964",
+  "wood": "#8e6a5b", "wood-dark": "#583c2b", "wood-light": "#c39a74",
+  "rust": "#945f47", "tin": "#9aa3a8", "metal": "#7d7f80",
+  "straw": "#d8b073", "paper": "#f3e3c4", "sack": "#e5743f", "onion": "#b3622f",
+  "leaf": "#6f8f3f", "leaf-dark": "#3f5f2e", "leaf-dry": "#c9b45a",
+  "crate": "#d9a63e", "concrete": "#9a948a", "chalk": "#2f4a3e", "navy": "#2f3b55",
+  "peg": "#d9bf98", "neighbor-1": "#b8553a", "neighbor-2": "#3f6f8f", "neighbor-3": "#6f7f3a",
+  "vinyl": "#e6eef0", "vinyl-alpha": 0.35, "glow": "#ffd9a8"
+}

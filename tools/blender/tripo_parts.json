@@ -1,0 +1,121 @@
+{
+  "_doc": "Part nodes for tools/blender/process_tripo.py. Coordinates are final glTF metres (x right, y up, z front) measured on orthographic grid renders after the turn and scale. rot_y turns the Tripo output so its front faces +Z. weld: merge UV-seam duplicates; decimate_to: collapse the body to this many triangles before part ops (the 95% rule of the asset list); normals_angle: drop imported custom normals and smooth by angle. door.box is the leaf rectangle (x, y) on the front wall; the front-surface faces around it are bisected along its edges before the leaf is split off. tiers: each cut is capped with one flat colour sampled from the surface just inside the cut.",
+  "ch.postman": {
+    "height": 1.5,
+    "rot_y": 0,
+    "tex": 1024,
+    "ops": [
+      {
+        "op": "socket",
+        "id": "socket.rack",
+        "region": [
+          [
+            -0.3,
+            0.75,
+            -0.75
+          ],
+          [
+            0.3,
+            1.1,
+            -0.3
+          ]
+        ],
+        "pick": "top-centre"
+      }
+    ]
+  },
+  "ch.youth": {
+    "height": 1.6,
+    "rot_y": -90,
+    "tex": 1024,
+    "ops": [
+      {
+        "op": "socket",
+        "id": "socket.youth.notebook",
+        "pos": [
+          0.053,
+          1.117,
+          0.139
+        ]
+      }
+    ]
+  },
+  "prop.onion-sack": {
+    "height": 0.55,
+    "rot_y": 0,
+    "tex": 1024,
+    "ops": [
+      {
+        "op": "lod",
+        "id": "prop.onion-sack.lod1",
+        "max_tris": 1000
+      }
+    ]
+  },
+  "bld.shed": {
+    "height": 2.6,
+    "rot_y": -90,
+    "tex": 1024,
+    "ops": [
+      {
+        "op": "door",
+        "id": "bld.shed.door",
+        "box": [
+          [
+            -0.932,
+            0.135
+          ],
+          [
+            -0.328,
+            1.62
+          ]
+        ],
+        "depth": 0.06,
+        "hinge": "left",
+        "backing_depth": 0.15,
+        "backing_margin": 0.08
+      },
+      {
+        "op": "socket",
+        "id": "bld.shed.sheet-anchor",
+        "pos": [
+          0.61,
+          1.18,
+          "raycast"
+        ]
+      }
+    ],
+    "weld": true,
+    "decimate_to": 9500,
+    "normals_angle": 35
+  },
+  "prop.compost": {
+    "height": 1.25,
+    "rot_y": -90,
+    "tex": 1024,
+    "ops": []
+  },
+  "prop.fertilizer": {
+    "height": 0.8,
+    "rot_y": 90,
+    "tex": 1024,
+    "ops": [
+      {
+        "op": "tiers",
+        "cuts": [
+          0.106,
+          0.36,
+          0.565
+        ],
+        "ids": [
+          "prop.fertilizer.pallet",
+          "prop.fertilizer.tier3",
+          "prop.fertilizer.tier2",
+          "prop.fertilizer.tier1"
+        ],
+        "decimate_to": 5400
+      }
+    ],
+    "normals_angle": 40
+  }
+}

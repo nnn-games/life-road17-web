@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>LifeRoad17 · 소리 실험실(개발 전용)</title>
+    <!--
+      개발 서버 전용 페이지(빌드 입력 아님: vite build는 index.html만 묶는다).
+      src/audio의 소리 연출자를 따로 띄워 신호 재생, 반복음 3회 청취, 채널 음량, 덕킹, 먹먹함, 숨김, 일시정지를 확인한다.
+      주소 매개변수: manifest=<목록 JSON URL>(없으면 src/audio/manifest.json), base=<에셋 기준 경로>(기본 BASE_URL + assets/)
+    -->
+    <style>
+      body { margin: 0; padding: 12px 16px 40px; background: #1d1a16; color: #efe6d6; font: 13px/1.45 system-ui, sans-serif; }
+      h1 { font-size: 16px; margin: 0 0 8px; }
+      h2 { font-size: 14px; margin: 16px 0 6px; color: #f2c14e; }
+      button { font: inherit; margin: 2px; padding: 3px 8px; background: #3a332a; color: inherit; border: 1px solid #6b5d49; border-radius: 4px; cursor: pointer; }
+      button[aria-pressed='true'] { background: #6b5320; }
+      label { margin-right: 12px; }
+      input[type='range'] { width: 140px; vertical-align: middle; }
+      table { border-collapse: collapse; }
+      td { padding: 2px 6px; border-bottom: 1px solid #2e2922; vertical-align: top; }
+      td.id { font-family: ui-monospace, monospace; white-space: nowrap; }
+      .muted { color: #a8987e; }
+      .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      #status { font-family: ui-monospace, monospace; }
+      #debug { max-height: 360px; overflow: auto; background: #12100d; padding: 8px; font: 11px/1.35 ui-monospace, monospace; white-space: pre; }
+      #captions { min-height: 2em; font-family: ui-monospace, monospace; }
+      .grid { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(320px, 520px); gap: 16px; }
+    </style>
+  </head>
+  <body>
+    <div id="lab"></div>
+    <script type="module" src="/src/audio/lab.ts"></script>
+  </body>
+</html>

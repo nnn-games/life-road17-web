@@ -4,7 +4,18 @@
 
 `reference/`의 소개 자료와 LifeRoad17 HTML v13이 제품 참고 자료다. 시제품의 선택, 진행, 결과 화면을 3D로 옮길 때 기능별로 유지할 규칙과 새 조작 방식을 명시한다. 화면·아트·문구는 확인된 제품 범위와 사용 권한을 기준으로 채택한다. 세부 요구사항과 검증 기록은 [게임 명세 목차](../README.md)에서 찾는다.
 
-현재 저장소에는 Three.js 앱, 패키지 매니페스트, 개발 서버 명령과 자동 테스트가 없다. 아래 기준은 구현 시 적용한다. Three.js 버전과 언어·번들러·UI 프레임워크·물리 엔진·백엔드는 해당 기능의 요구에 맞춰 결정하고 실제 채택한 항목을 기록한다.
+2026-12-16 M0에서 앱 뼈대를 만들었고, 같은 날 02 체험판 1회차 제작에서 규칙·저장·화면·무대·소리·놀이를 앱에 연결했다. TypeScript 7.0.2, Three.js r187 `WebGLRenderer`, DOM, Vite 8.4.4, Vitest 5.1.2를 쓴다. 근거는 [결정 0001](../decisions/0001-web-app-toolchain.md), 실행 명령은 [루트 README](../../README.md#실행-방법)에 있다. 모듈 상태와 계약은 [02 앱 구조](02-architecture.md), 1회차 검증 결과는 [1회차 기록](../verification/2026-12-16-02-round-1.md)에 있다. 물리 엔진·UI 프레임워크·백엔드는 채택하지 않았고, 필요한 기능이 생기면 결정 기록을 추가한다.
+
+| 계약 | 현재 구현 위치 |
+|---|---|
+| 프레임 순서와 루프 소유 | `src/app/start.ts`의 `startGame`. `requestAnimationFrame` 안에서 입력 큐·규칙·저장·보기(`app.frame`) → 무대 갱신 → 렌더링 → 화면 갱신. 상태 기계는 `src/app/app.ts`의 `createApp`이다. |
+| 무대 묶음 지연 로드 | `src/app/start.ts`가 three 없이 같은 캔버스에서 WebGL2를 확인하고 화면·타이틀을 먼저 연다. three.js·로더·연출은 `src/render/boot.ts` 묶음으로 동적 import하고, 그동안 `src/app/lazy-stage.ts`가 무대 호출을 모았다가 순서대로 다시 부른다(첫 JS 약 81 kB gzip). |
+| 렌더러 생성 실패와 컨텍스트 손실 | WebGL2가 없거나 무대 묶음·렌더러를 만들지 못하면 `mountUi(..., { webgl: false })`로 같은 판을 글과 단추로 잇는다. 컨텍스트 손실 안내는 `src/ui/index.ts`의 `setContextLost`, 필수 모형 대체 안내·다시 시도는 `setAssetFallbacks`다. |
+| 표시 크기·픽셀 비율·프레임 간격 | `src/render/viewport.ts`(단위 테스트 포함). 픽셀 비율 상한 1.5, 프레임 간격 상한 0.1초. `src/app/start.ts`가 크기 변경(ResizeObserver)과 픽셀 비율 변경(`matchMedia`)에 맞춰 크기를 바꾸고 바로 다시 그린다. 탭 복귀 첫 프레임은 경과 시간 0이다. |
+| 장면 자원 소유와 해제 | `src/render/director.ts`의 `dispose()`와 [무대 작성 안내](02-render.md). 개발 서버의 코드 교체 때 `src/main.ts`가 이전 앱(`Game.dispose`)을 해제한다. |
+| 화면 문구 | `src/ui/text.ts`. MVP는 한국어만 제공한다. 앱 시작 전 문구(`<title>`, 시작 안내, `<noscript>`)는 `index.html`에 있다. |
+| 지원 브라우저와 시작 실패 | ES2023·ES 모듈·WebGL 2 가정([루트 README](../../README.md#실행-방법)). 모듈을 실행하지 못하면 `index.html`의 시작 안내가 남는다. |
+| 개발 서버 노출 범위 | `vite.config.ts`의 `server.fs.deny`가 Vite 기본값과 `reference/`, PDF를 막는다. 네트워크 시험은 `npm run preview -- --host`로 빌드 결과만 연다. 시험 손잡이(`window.__lr17`, URL `?seed=`)는 `import.meta.env.DEV`에서만 켜진다(`src/app/dev-hooks.ts`). |
 
 ## 배포와 에셋 제작 계획
 
@@ -14,9 +25,9 @@
 | 이미지 제작 | ChatGPT 이미지 생성 도구 | 게임에 사용할 이미지를 생성하고 채택한 원본과 배포 파일을 구분해 기록한다. |
 | 3D 모델 제작 | Tripo → Blender | Tripo에서 모델을 생성하고 Blender에서 메시·재질·크기·원점을 다듬은 뒤 Three.js용 파일로 내보낸다. |
 
-배포 경로가 하위 디렉터리인 경우에도 앱과 이미지·모델·텍스처가 로드되도록 빌드 기준 경로를 맞춘다. 배포 대상에서 검토용 `reference/`, 생성 원본, Blender 작업 파일은 제외한다. 실제 배포 URL과 자동화 방식은 미정이다.
+배포 경로가 하위 디렉터리인 경우에도 앱과 이미지·모델·텍스처가 로드되도록 빌드 기준 경로를 맞춘다. 현재 빌드는 `base: './'`로 상대 경로를 쓴다. M0에서 `dist/`를 `/life-road17-web/` 하위 경로로 제공해 첫 진입과 새로고침을 확인했다([M0 기록](../verification/2026-12-16-m0-baseline.md)). 배포 대상에서 검토용 `reference/`, 생성 원본, Blender 작업 파일은 제외한다.
 
-제작 단계별 파일과 가공 내역은 [에셋 명세](../assets/_template.md)에 기록한다. 위 표는 제작·배포 계획이며 실제 게임 빌드와 배포 환경 검증은 진행 전이다.
+제작 단계별 파일과 가공 내역은 [에셋 명세](../assets/_template.md)에 기록한다. 위 표 중 GitHub Pages 실제 배포, 배포 URL과 자동화 방식은 아직 진행하지 않았다. 02 게임용 그림·3D 모델·소리는 1회차에서 만들어 `public/assets/`에 두었다([에셋 목록](../assets/02-asset-list.md), [소리 명세](../assets/02-audio.md)). 1회차에서 `dist/`를 `/life-road17-web/` 하위 경로로 다시 제공해 첫 진입·새로고침·무대 요청 264건이 모두 200인 것을 확인했다([1회차 기록](../verification/2026-12-16-02-round-1.md)). 제작 도구 연결은 [MCP 환경 검증](../verification/mcp-environment.md)에서 확인했다.
 
 [02 MVP 개발 계획](../product/mvp-02.md)에서 도구 후보와 도입 순서를 확인한다. 제작자용 [Blender·Tripo MCP 연결 안내](asset-mcp.md)는 게임 실행 환경과 분리한다.
 

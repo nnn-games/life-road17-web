@@ -19,12 +19,13 @@
 
 ## 프로젝트 스킬
 
-Codex 스킬은 `.agents/skills/<이름>/SKILL.md`에 있다. 설명에 맞을 때 불러 쓰거나 `$이름`으로 호출한다. 공용 스킬을 고칠 때는 Claude Code 사본과 앞부분의 이름·설명, 본문 및 상대 링크를 함께 확인한다.
+Codex 스킬은 `.agents/skills/<이름>/SKILL.md`에 있다. 설명에 맞을 때 불러 쓰거나 `$이름`으로 호출한다. Gemini Antigravity도 이 파일과 `.agents/skills/`를 그대로 읽는다. 공용 스킬을 고칠 때는 Claude Code 사본과 앞부분의 이름·설명, 본문 및 상대 링크를 함께 확인한다.
 
 | 상황 | 스킬 |
 |---|---|
 | 개발 서버와 미리보기 환경 확인 | `web-dev-preview` |
 | Three.js 장면·카메라·에셋·애니메이션 제작 | `three-scene-production` |
+| Blender·Tripo MCP로 3D 에셋 생성·가공·GLB 반출 | `asset-mcp` |
 | 실제 브라우저 플레이 검증 | `browser-game-verify` |
 | 웹 게임 코드 리뷰 | `web-game-review` |
 | 별도 리뷰 세션 인계 | `review-handoff` |
